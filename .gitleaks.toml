@@ -1,0 +1,35 @@
+title = "National Park Tracker Gitleaks Config"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "local-home-directory-path"
+description = "Prevent leaking local home directory usernames or paths"
+regex = '''(?:C:\\Users\\|/Users/|/home/)[A-Za-z0-9._-]+'''
+tags = ["pii", "path"]
+
+[[rules]]
+id = "tailscale-host"
+description = "Prevent leaking personal Tailscale tailnet hostnames"
+regex = '''[a-zA-Z0-9-]+\.[a-zA-Z0-9-]+\.ts\.net\b'''
+tags = ["pii", "network"]
+
+[[rules]]
+id = "hardcoded-app-secret"
+description = "Prevent committing hardcoded ADMIN_PASSWORD or SESSION_SECRET"
+regex = '''(?:ADMIN_PASSWORD|SESSION_SECRET)\s*[:=]\s*["']?[A-Za-z0-9!@#$%^&*()_+\-=.]{4,}["']?'''
+tags = ["secret", "config"]
+
+[allowlist]
+description = "Allow documentation examples, test fixtures, and scanner rules"
+paths = [
+  '''^scripts/check-secrets\.mjs$''',
+  '''^\.gitleaks\.toml$''',
+  '''^\.env\.example$''',
+  '''^playwright\.config\.ts$''',
+  '''^e2e/''',
+  '''\.test\.tsx?$''',
+  '''\.spec\.tsx?$''',
+  '''^README\.md$''',
+]

@@ -1,0 +1,17 @@
+{
+  "name": "National Park Tracker",
+  "short_name": "Park Tracker",
+  "description": "Track US and Canadian National Parks visited, log trips, and discover nearby parks.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#111512",
+  "theme_color": "#2D5A3D",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

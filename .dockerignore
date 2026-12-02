@@ -1,0 +1,17 @@
+node_modules
+.git
+.githooks
+.github
+.test-data
+/data
+dist
+e2e
+playwright-report
+test-results
+coverage
+.env
+.env.*
+!.env.example
+*.db
+*.sqlite*
+*.log

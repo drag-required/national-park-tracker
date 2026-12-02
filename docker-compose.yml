@@ -1,0 +1,25 @@
+services:
+  national-park-tracker:
+    build: .
+    container_name: national-park-tracker
+    restart: unless-stopped
+    ports:
+      - "3001:3000"
+    volumes:
+      - park_data:/data
+    environment:
+      - PORT=3000
+      - DATA_DIR=/data
+      - APP_TITLE=National Park Tracker
+      - TRAVELERS=${TRAVELERS:-}
+      # Optional: set ADMIN_PASSWORD in your .env file to lock edits behind a login cookie
+      # - ADMIN_PASSWORD=${ADMIN_PASSWORD:-}
+      # - PUBLIC_READONLY=true
+      # - TZ=UTC
+    deploy:
+      resources:
+        limits:
+          memory: 192M
+
+volumes:
+  park_data:
