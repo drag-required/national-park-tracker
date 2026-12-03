@@ -1,6 +1,6 @@
 # National Park Tracker
 
-A lightweight, self-hosted Docker web app for tracking visits to US & Canadian National Parks — built for homelabs.
+A lightweight, self-hosted Docker web app & installable mobile **PWA** for tracking visits to US & Canadian National Parks — built for homelabs.
 
 ---
 
@@ -34,6 +34,9 @@ A lightweight, self-hosted Docker web app for tracking visits to US & Canadian N
   - Shaded US States & Canadian Provinces/Territories (`us-atlas` + `subdivisions.geo.json`) highlighting states/provinces where all official parks have been visited
   - Color-coded park pins with trip count badges, quick-jump viewports (`North America`, `Lower 48`, `Canada`, `Alaska`, `Hawaii`, `Territories`), and status/country/region filters
   - 100% open-source **MapLibre GL JS + OpenFreeMap** vector map styles (Positron Light & Dark) with zero API keys
+- **Installable Mobile App (PWA)**:
+  - Full-screen, app-like experience on **iOS & Android** via **Add to Home Screen** — no App Store required
+  - Mobile-first bottom navigation bar, responsive modals, automatic light/dark theme, and service-worker shell caching for fast launches on the road
 - **On-the-Go "Near Me" Lookup**:
   - Phone GPS or instant manual place search showing parks in your current state/province plus closest parks (`100 / 250 / 500 mi` or `Nearest 10`)
 - **Progress & Stats Dashboard**:
@@ -42,7 +45,6 @@ A lightweight, self-hosted Docker web app for tracking visits to US & Canadian N
   - Single-container `node:24-alpine` image powered by Node 24's built-in `node:sqlite` (~50 MB idle RAM) and a single `/data/parks.db` volume
   - Optional `ADMIN_PASSWORD` cookie login with `PUBLIC_READONLY` share mode
   - **JSON & CSV** backup export and merge/replace import
-  - Mobile-first **PWA** (Add to Home Screen on iOS & Android)
 
 ---
 
@@ -61,7 +63,17 @@ docker compose pull && docker compose up -d
 ```
 
 - **Persistence**: The `park_data` Docker volume stores `/data/parks.db`.
-- **Phone GPS over remote access**: Mobile browsers require HTTPS for `navigator.geolocation` (except `localhost`). Use Tailscale Serve, Caddy, Nginx Proxy Manager, or Cloudflare Tunnel for HTTPS; over plain HTTP, **Near Me** automatically highlights the manual place search bar.
+
+---
+
+## Install on Your Phone (PWA)
+
+National Park Tracker works as an installable Progressive Web App so it launches full-screen from your home screen just like a native app:
+
+- **iOS (Safari)**: Open your app URL → tap **Share** → **Add to Home Screen**.
+- **Android (Chrome)**: Open your app URL → tap **⋮ Menu** → **Install app** (or **Add to Home screen**).
+
+> **Note on HTTPS:** Mobile browsers require HTTPS for full PWA installation and `navigator.geolocation` (except `localhost`). Put it behind Tailscale Serve, Caddy, Nginx Proxy Manager, or Cloudflare Tunnel for HTTPS; over plain HTTP, **Near Me** automatically highlights the manual place search bar.
 
 ---
 
