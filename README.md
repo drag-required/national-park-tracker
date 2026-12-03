@@ -4,6 +4,23 @@ A lightweight, self-hosted Docker web app for tracking visits to US & Canadian N
 
 ---
 
+## Screenshots
+
+![Interactive North America map in dark mode showing completed green states and park popup](docs/screenshots/map-dark.png)
+
+| Stats Dashboard (Light Mode) | Trip Journal & Park Details |
+| --- | --- |
+| ![Stats dashboard showing regional progress, seasons, and top-rated parks](docs/screenshots/stats-light.png) | ![Park detail modal with multi-trip journal entries](docs/screenshots/park-detail.png) |
+
+<details>
+<summary>More screenshots: Near Me Park Lookup</summary>
+
+![Near Me view showing parks in Utah and nearby mileage](docs/screenshots/near-me.png)
+
+</details>
+
+---
+
 ## Features
 
 - **Pre-Seeded North American Catalog (112 Official Parks)**:
