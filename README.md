@@ -32,10 +32,16 @@ A lightweight, self-hosted Docker web app for tracking visits to US & Canadian N
 ## Quick Start (Docker Compose)
 
 ```bash
-docker compose up -d --build
+docker compose up -d
 ```
 
 Open `http://localhost:3001` (mapped to `3001:3000` by default in `docker-compose.yml`).
+
+To update to the latest published image:
+
+```bash
+docker compose pull && docker compose up -d
+```
 
 - **Persistence**: The `park_data` Docker volume stores `/data/parks.db`.
 - **Phone GPS over remote access**: Mobile browsers require HTTPS for `navigator.geolocation` (except `localhost`). Use Tailscale Serve, Caddy, Nginx Proxy Manager, or Cloudflare Tunnel for HTTPS; over plain HTTP, **Near Me** automatically highlights the manual place search bar.

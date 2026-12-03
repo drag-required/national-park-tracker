@@ -1,6 +1,8 @@
 services:
   national-park-tracker:
-    build: .
+    image: ghcr.io/drag-required/national-park-tracker:latest
+    # To build from local source instead, comment out `image:` above and uncomment:
+    # build: .
     container_name: national-park-tracker
     restart: unless-stopped
     ports:

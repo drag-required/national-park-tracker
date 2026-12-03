@@ -1,5 +1,5 @@
 # Stage 1: Build shared, client SPA, and server
-FROM node:24-alpine AS builder
+FROM --platform=$BUILDPLATFORM node:24-alpine AS builder
 WORKDIR /app
 
 COPY package.json package-lock.json tsconfig.base.json ./
